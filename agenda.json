@@ -1,13 +1,4 @@
 {
-  "actualizado": "2026-11-19T07:37:07+00:00",
-  "eventos": [
-    {
-      "tipo": "live",
-      "titulo": "Grandes villanos del Cine",
-      "inicio": "2026-11-22T19:00",
-      "lugar": "Bar Picnic (C/ Minas 1)",
-      "cartel": "assets/img/live/carteles/cartel-2026-11-22.webp",
-      "entradas": "https://www.eventbrite.com/e/taquilla-siete-live-grandes-villanos-del-cine-tickets-2003874360154"
-    }
-  ]
+  "actualizado": "2026-11-23T07:51:16+00:00",
+  "eventos": []
 }
