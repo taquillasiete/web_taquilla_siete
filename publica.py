@@ -39,7 +39,16 @@ def main() -> int:
     mensaje = sys.argv[1]
     py = sys.executable
 
+    # agenda.json es generado: el Action también lo comitea, así que una copia local sin
+    # subir chocaría con la suya en el pull. Se descarta y se regenera más abajo.
+    subprocess.run(["git", "checkout", "--", "agenda.json"], cwd=ROOT, capture_output=True)
     paso("git", "pull", "--rebase", "--autostash")
+    conflictos = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=ROOT,
+                                capture_output=True, text=True, encoding="utf-8").stdout.split()
+    if conflictos:
+        print("\nParado: el pull ha dejado conflictos en " + ", ".join(conflictos)
+              + ". Resuélvelos (y revisa git stash list) antes de volver a publicar.")
+        return 1
     paso(py, "sincroniza.py")
     if not paso(py, "actualiza-agenda.py", obligatorio=False):
         print("[AVISO] No se pudo regenerar agenda.json; lo hará el Action al hacer push.")

@@ -27,6 +27,7 @@ ROOT = Path(__file__).parent
 SKIP = {"_template.html", "plantilla.html"}
 MAX_IMAGE_BYTES = 300_000
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+TEXT_EXTENSIONS = {".html", ".json", ".xml", ".css", ".js", ".py", ".txt", ".md"}
 
 CHECKS = [
     ("GoatCounter", r'data-goatcounter="https://taquillasiete\.goatcounter\.com/count"'),
@@ -208,6 +209,25 @@ def main() -> int:
         print("\n[DESINCRONIZADAS] cabecera, pie, Organization, ?v o FAQ distintos de la fuente — ejecuta python sincroniza.py")
         for rel, cambios in desfasadas.items():
             print(f"   - {rel}: {', '.join(cambios)}")
+
+    # Marcas de conflicto de git (p. ej. tras un pull con autostash) y agenda.json legible
+    rotos = []
+    for p in sorted(ROOT.rglob("*")):
+        if p.suffix not in TEXT_EXTENSIONS or any(part.startswith(".") or part == "__pycache__" for part in p.relative_to(ROOT).parts):
+            continue
+        if re.search(r"^(<{7}|>{7})( |$)", p.read_text(encoding="utf-8", errors="replace"), re.M):
+            rotos.append(f"{p.relative_to(ROOT).as_posix()}: tiene marcas de conflicto de git (<<<<<<< / >>>>>>>)")
+    agenda = ROOT / "agenda.json"
+    if agenda.exists():
+        try:
+            json.loads(agenda.read_text(encoding="utf-8"))
+        except ValueError as e:
+            rotos.append(f"agenda.json no es un JSON válido ({e}) — la página /agenda no carga")
+    if rotos:
+        ok = False
+        print("\n[FICHEROS ROTOS]")
+        for p in rotos:
+            print(f"   - {p}")
 
     heavy_images = [
         p for p in (ROOT / "assets").rglob("*")
