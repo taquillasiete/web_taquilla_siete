@@ -456,6 +456,111 @@ section {
   color: var(--blanco);
 }
 
+/* Planning de temáticas de las Sesiones (calendario.html): lista editorial */
+.planning {
+  list-style: none;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0;
+  border-bottom: 1px solid var(--azul-marino);
+}
+.planning .planning-item {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 3rem;
+  padding: 2.8rem 0;
+  border-top: 1px solid var(--azul-marino);
+}
+/* Columna izquierda: fecha y foto (duotono) */
+.planning .planning-lado {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+.planning .planning-fecha {
+  display: flex;
+  flex-direction: column;
+}
+.planning .planning-dia {
+  font-family: var(--font-titulo);
+  font-size: 6.5rem;
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--azul-marino);
+}
+.planning .planning-mes {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--azul-marino);
+}
+.planning .planning-num {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-marino-suave);
+  opacity: 0.7;
+}
+.planning .planning-foto {
+  --ratio: 1 / 1;
+  margin-top: 1.6rem;
+}
+.planning h3 {
+  grid-column: 2;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.planning .planning-item > p {
+  grid-column: 2;
+  color: var(--azul-marino-suave);
+  font-size: 1.05rem;
+}
+.planning .planning-item > .planning-porque {
+  align-self: start;
+  margin-top: 1.2rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--azul-claro);
+  font-size: 0.95rem;
+}
+.planning .planning-porque strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul-marino);
+}
+@media (max-width: 640px) {
+  .planning .planning-item {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    padding: 2rem 0;
+  }
+  .planning .planning-lado {
+    grid-row: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .planning .planning-fecha {
+    flex: 1;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 0.8rem;
+  }
+  .planning .planning-dia { font-size: 3.6rem; }
+  .planning .planning-mes { margin-top: 0; }
+  .planning .planning-num { flex-basis: 100%; margin-top: 0.2rem; }
+  .planning .planning-foto { width: 88px; margin-top: 0; }
+  .planning h3, .planning .planning-item > p { grid-column: 1; }
+}
+
 /* Buzón del club (buzon.html) */
 .buzon {
   display: flex;
