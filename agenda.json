@@ -1,14 +1,6 @@
 {
-  "actualizado": "2026-12-05T19:18:34+00:00",
+  "actualizado": "2026-12-13T21:54:11+00:00",
   "eventos": [
-    {
-      "tipo": "rewind",
-      "titulo": "Excalibur (John Boorman, 1981)",
-      "inicio": "2026-12-13T11:45",
-      "lugar": "Cines Embajadores Río",
-      "cartel": "assets/img/rewind/carteles/cartel-2026-12-13.webp",
-      "entradas": "https://cinesembajadores.es/pelicula/excalibur-vose/?ciudad=madrid"
-    },
     {
       "tipo": "sesion",
       "titulo": "Fargo (1996)",
