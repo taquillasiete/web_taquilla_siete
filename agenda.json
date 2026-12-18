@@ -1,4 +1,11 @@
 {
-  "actualizado": "2026-12-16T21:12:31+00:00",
-  "eventos": []
+  "actualizado": "2026-12-18T22:08:56+00:00",
+  "eventos": [
+    {
+      "tipo": "sesion",
+      "titulo": "Plácido (1961)",
+      "inicio": "2027-01-13T19:00",
+      "lugar": "Lolina Vintage Café"
+    }
+  ]
 }
